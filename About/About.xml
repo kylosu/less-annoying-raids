@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Incident Control</name>
+  <author>KyleMHB</author>
+  <packageId>kylemhb.incidentcontrol</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <modVersion>0.1.0</modVersion>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <description>Turn off or tune the events you don't want, from one settings screen. Switch off any incident or change how often it happens. Block drop pod raids that land inside your base, mortar sieges or mechanoid raids, and keep the rest of the storyteller as it is. Infestations can be switched off, or limited to dark places so a well-lit base stays safe.
+
+Works with modded and DLC incidents. You can add it to an existing save or remove it from one.
+
+Requires Harmony.</description>
+</ModMetaData>
