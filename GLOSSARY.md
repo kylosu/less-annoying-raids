@@ -47,4 +47,5 @@ A multiplier on how often a faction is chosen to raid, available for every facti
 ## Infestations
 
 **Darkness rule**:
-The option that hives may only spawn where there is no light.
+The option that hives may only appear where the game counts it as dark, the level at which colonists call a place dark. It covers new infestations and hives spreading from existing ones. It's off by default.
+_Avoid_: Light rule

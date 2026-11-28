@@ -28,6 +28,7 @@ An implementation-ready spec, at `.scratch/incident-control/spec.md`, and a tick
 - [How raids pick their faction, arrival mode and strategy](06-raid-selection.md): the faction, strategy and arrival mode are each chosen by weight, and each can be filtered there. Edge walk-in with an immediate attack doesn't fit mechanoids, orbit maps or some Odyssey factions, which reopened the raid fallback.
 - [Which mods patch the same methods](09-overlapping-mods.md): almost every overlap stacks. The design constraints are to apply our patches at `Priority.Last`, key settings by `defName`, build the incident list late, keep the faction and strategy patches free of side effects, and null-guard the def. Rim War is the one real conflict: detect it, defer to it and warn. Incident Tweaker is warn-only.
 - [Raid fallback when every option is off](02-raid-fallback.md): nothing is locked on. When nothing fits, that raid ignores the arrival switches first, then the strategy switches, then both, and vanilla chooses. Silent in play, with a dev-mode log line.
+- [How the darkness rule behaves](11-darkness-rule.md): off by default. When it's on, hives can only appear where the game counts it as dark (glow 0.3 or less), and that includes hives spreading. The deep drill isn't covered by the rule but gets its own switch on the Infestations tab.
 
 ## Not yet specified
 
