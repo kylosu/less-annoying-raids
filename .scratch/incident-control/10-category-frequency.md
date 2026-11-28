@@ -1,7 +1,7 @@
 # What category frequency means to the player
 
 Type: wayfinder:grilling
-Status: open
+Status: closed (out of scope)
 Assignee:
 Blocked by: none (05-storyteller-selection closed)
 
@@ -16,3 +16,13 @@ Facts from [How the storyteller picks incidents](05-storyteller-selection.md) th
 - Raising a cycle's count past a ceiling makes it fire nothing.
 - Lowering is easy; raising is hard.
 - Incidents alone in their pool ignore a weight multiplier.
+
+## Out of scope
+
+Ruled out of the first release by the user on 2026-11-28, as too complex. The first release doesn't change how often anything happens, so the destination no longer includes category frequency. It would need a separate hook for each kind of storyteller comp, raising it hits a ceiling, and Randy only allows changing shares.
+
+What this leaves in the first release:
+- Incident multipliers stay as they were decided. They change an incident's odds against the others in its category, not how many events happen.
+- An incident that's alone in its category or fires from its own comp, such as orbital traders on Cassandra, can only be switched off. A multiplier between 0 and 1 does nothing for it.
+
+If it comes back, it starts as a fresh effort. The research in [How the storyteller picks incidents](05-storyteller-selection.md) still holds.

@@ -6,7 +6,6 @@ Label: `wayfinder:map`. Tickets are the other files in this folder. Each ticket'
 
 An implementation-ready spec, at `.scratch/incident-control/spec.md`, and a ticket breakdown for Incident Control's first release. The release covers:
 - incident switches and multipliers
-- category frequency
 - raid arrival modes and strategies
 - a raid multiplier for each faction
 - infestations, including the darkness rule
@@ -39,6 +38,7 @@ An implementation-ready spec, at `.scratch/incident-control/spec.md`, and a tick
 
 ## Out of scope
 
+- [Category frequency](10-category-frequency.md): too complex for the first release, so nothing changes how often events happen. Incident multipliers only change odds within a category, and incidents alone in their category can only be switched off (user, 2026-11-28).
 - Caravan incidents: they use a separate timing system. Left for a later effort (destination, 2026-11-27).
 - Presets: left for a later effort (destination).
 - Quest weights: a separate system. Left for a later effort (destination).
