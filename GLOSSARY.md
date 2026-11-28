@@ -12,10 +12,6 @@ _Avoid_: Event (in settings and code), story event
 The group an incident is chosen from, such as big threats or misc. Incidents compete for a pick only within their category.
 _Avoid_: Event type
 
-**Multiplier**:
-The player's factor on how likely one incident is, or how often raids come from one faction. 1 is vanilla.
-_Avoid_: Weight, chance
-
 **Switched off**:
 An incident the player has blocked. It doesn't fire from the storyteller or any other random source, only from quests and dev mode.
 _Avoid_: Disabled, removed
@@ -40,9 +36,6 @@ _Avoid_: Tactic, raid type
 **Fallback raid**:
 What a raid does when the player's switches leave it no allowed arrival mode or strategy that fits its faction and map. For that raid only, it ignores the player's arrival-mode switches. If that isn't enough, it ignores the strategy switches instead, and if that still fails, both. Vanilla then chooses from what fits. No option is locked on.
 _Avoid_: Default raid
-
-**Faction multiplier**:
-A multiplier on how often a faction is chosen to raid, available for every faction including modded ones.
 
 ## Infestations
 

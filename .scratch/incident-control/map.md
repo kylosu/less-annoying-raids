@@ -5,10 +5,11 @@ Label: `wayfinder:map`. Tickets are the other files in this folder. Each ticket'
 ## Destination
 
 An implementation-ready spec, at `.scratch/incident-control/spec.md`, and a ticket breakdown for Incident Control's first release. The release covers:
-- incident switches and multipliers
+- incident switches
 - raid arrival modes and strategies
-- a raid multiplier for each faction
 - infestations, including the darkness rule
+
+Everything is an on/off switch; nothing in the first release changes odds or frequency (user, 2026-11-28).
 
 ## Notes
 
@@ -19,9 +20,8 @@ An implementation-ready spec, at `.scratch/incident-control/spec.md`, and a tick
 
 ## Decisions so far
 
-- [How the storyteller picks incidents](05-storyteller-selection.md): categories have no rate of their own; it's set separately in each storyteller comp. The multiplier goes on `IncidentChanceFinal`, and switching off on `CanFireNow`. Category frequency needs a hook for each kind of comp, and lowering it is much easier than raising it.
+- [How the storyteller picks incidents](05-storyteller-selection.md): categories have no rate of their own; it's set separately in each storyteller comp. Switching off goes on `CanFireNow`. Category frequency needs a hook for each kind of comp, and lowering it is much easier than raising it.
 - [What switching an incident off blocks](01-what-off-blocks.md): the storyteller and other random sources, but not quest events.
-- [How faction raids are controlled](03-faction-raids.md): a raid multiplier for each faction, picked up automatically.
 - [Where settings are stored](04-settings-scope.md): global only in the first release.
 - [Which incidents fire from outside the storyteller](08-other-triggers.md): every incident runs through `IncidentWorker.TryExecute`, so patch it there. Quests are detected from `parms.quest` plus a few callers that need an allow scope. The rain short circuit isn't an incident.
 - [How infestation cells are chosen, and how light counts](07-infestation-cells.md): vanilla's light check is only a soft score. A darkness rule needs two patches, one on the cell scoring and one on hive reproduction. The deep drill spawns insects but no hive.
@@ -29,17 +29,18 @@ An implementation-ready spec, at `.scratch/incident-control/spec.md`, and a tick
 - [Which mods patch the same methods](09-overlapping-mods.md): almost every overlap stacks. The design constraints are to apply our patches at `Priority.Last`, key settings by `defName`, build the incident list late, keep the faction and strategy patches free of side effects, and null-guard the def. Rim War is the one real conflict: detect it, defer to it and warn. Incident Tweaker is warn-only.
 - [Raid fallback when every option is off](02-raid-fallback.md): nothing is locked on. When nothing fits, that raid ignores the arrival switches first, then the strategy switches, then both, and vanilla chooses. Silent in play, with a dev-mode log line.
 - [How the darkness rule behaves](11-darkness-rule.md): off by default. When it's on, hives can only appear where the game counts it as dark (glow 0.3 or less), and that includes hives spreading. The deep drill isn't covered by the rule but gets its own switch on the Infestations tab.
+- [Settings screen layout](12-settings-screen.md): switches only, in three tabs. Incidents is a grouped list (by category, or by source on a toggle) with search and a *Changed only* filter. *Reset all* asks for confirmation. The Raids tab has arrival-mode and strategy checklists, and shows the fallback note once something is off. Infestations has the darkness rule, the deep drill switch and incident shortcuts.
 
 ## Not yet specified
 
 - **Testing seams.** Which harness batches prove each feature. These can be agreed once the patch points are known.
 - **Ticket slicing and order.** How the first release splits into build tickets, and which slices are worth publishing early. This waits for the spec.
 - **Compatibility handling.** The research is in. What's left is how warnings appear in the settings screen, and whether a load-order or in-game test is needed for Rim War and Vanilla Events Expanded.
-- **Switches and multipliers.** Whether "off" is just a multiplier of 0 or a separate switch. The settings screen prototype will probably settle this.
 
 ## Out of scope
 
-- [Category frequency](10-category-frequency.md): too complex for the first release, so nothing changes how often events happen. Incident multipliers only change odds within a category, and incidents alone in their category can only be switched off (user, 2026-11-28).
+- [Category frequency](10-category-frequency.md): too complex for the first release, so nothing changes how often events happen (user, 2026-11-28).
+- Multipliers, for incidents and for factions ([How faction raids are controlled](03-faction-raids.md)): they only change the mix within a category or among raiding factions, never the pace, and do nothing for incidents on their own timer. Too little for the first release, which is switches only (user, 2026-11-28).
 - Caravan incidents: they use a separate timing system. Left for a later effort (destination, 2026-11-27).
 - Presets: left for a later effort (destination).
 - Quest weights: a separate system. Left for a later effort (destination).
