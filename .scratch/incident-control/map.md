@@ -26,8 +26,9 @@ An implementation-ready spec, at `.scratch/incident-control/spec.md`, and a tick
 - [Where settings are stored](04-settings-scope.md): global only in the first release.
 - [Which incidents fire from outside the storyteller](08-other-triggers.md): every incident runs through `IncidentWorker.TryExecute`, so patch it there. Quests are detected from `parms.quest` plus a few callers that need an allow scope. The rain short circuit isn't an incident.
 - [How infestation cells are chosen, and how light counts](07-infestation-cells.md): vanilla's light check is only a soft score. A darkness rule needs two patches, one on the cell scoring and one on hive reproduction. The deep drill spawns insects but no hive.
-- [How raids pick their faction, arrival mode and strategy](06-raid-selection.md): the faction, strategy and arrival mode are each chosen by weight, and each can be filtered there. Edge walk-in with an immediate attack doesn't fit mechanoids, orbit maps or some Odyssey factions, so [Raid fallback when every option is off](02-raid-fallback.md) is open again.
+- [How raids pick their faction, arrival mode and strategy](06-raid-selection.md): the faction, strategy and arrival mode are each chosen by weight, and each can be filtered there. Edge walk-in with an immediate attack doesn't fit mechanoids, orbit maps or some Odyssey factions, which reopened the raid fallback.
 - [Which mods patch the same methods](09-overlapping-mods.md): almost every overlap stacks. The design constraints are to apply our patches at `Priority.Last`, key settings by `defName`, build the incident list late, keep the faction and strategy patches free of side effects, and null-guard the def. Rim War is the one real conflict: detect it, defer to it and warn. Incident Tweaker is warn-only.
+- [Raid fallback when every option is off](02-raid-fallback.md): nothing is locked on. When nothing fits, that raid ignores the arrival switches first, then the strategy switches, then both, and vanilla chooses. Silent in play, with a dev-mode log line.
 
 ## Not yet specified
 

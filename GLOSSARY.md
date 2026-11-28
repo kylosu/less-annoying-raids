@@ -38,7 +38,8 @@ What raiders do once they arrive, such as attacking at once, besieging with mort
 _Avoid_: Tactic, raid type
 
 **Fallback raid**:
-What a raid does when the player's switches leave it no allowed arrival mode or strategy. It's being decided again, in the ticket on the raid fallback.
+What a raid does when the player's switches leave it no allowed arrival mode or strategy that fits its faction and map. For that raid only, it ignores the player's arrival-mode switches. If that isn't enough, it ignores the strategy switches instead, and if that still fails, both. Vanilla then chooses from what fits. No option is locked on.
+_Avoid_: Default raid
 
 **Faction multiplier**:
 A multiplier on how often a faction is chosen to raid, available for every faction including modded ones.
