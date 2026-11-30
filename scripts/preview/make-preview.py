@@ -32,7 +32,7 @@ ROWS = [t.replace("O", "o") for t in ["DROP POD RAIDS", "SIEGES", "MECH CLUSTERS
 im = Image.new("RGBA", (W, H), BG + (255,))
 d = ImageDraw.Draw(im)
 ROW_H, ROW_GAP, TOP, LEFT, RIGHT = 150, 18, 36, 50, 50
-TW, TH = 250, 125  # toggle
+TW, TH = 230, 115  # toggle
 
 
 def toggle(x, y):
@@ -48,19 +48,19 @@ def toggle(x, y):
     sd.ellipse((kx, ky, kx + k, ky + k), fill=CREAM + (255,), outline=INK + (255,), width=5 * SS)
     s = s.resize((TW, TH), Image.LANCZOS)
     f = ImageFont.truetype(font, 46)
-    ImageDraw.Draw(s).text((TW - 72, TH // 2 + 2), "oFF", font=f, anchor="mm", fill=CREAM, stroke_width=3, stroke_fill=RED_DARK)
+    ImageDraw.Draw(s).text((TW - 66, TH // 2 + 2), "oFF", font=f, anchor="mm", fill=CREAM, stroke_width=3, stroke_fill=RED_DARK)
     im.alpha_composite(s, (x, y))
 
 
 label_font = ImageFont.truetype(font, 78)
 for i, text in enumerate(ROWS):
     y = TOP + i * (ROW_H + ROW_GAP)
-    d.rounded_rectangle((LEFT - 20, y, W - RIGHT + 20, y + ROW_H), radius=24, fill=PANEL)
+    d.rounded_rectangle((LEFT - 20, y, 1150, y + ROW_H), radius=24, fill=PANEL)
     cy = y + ROW_H // 2
     stroke = 8
     d.text((LEFT + 8 + 4, cy + 4), text, font=label_font, anchor="lm", fill=INK, stroke_width=stroke, stroke_fill=INK)
     d.text((LEFT + 8, cy), text, font=label_font, anchor="lm", fill=CREAM, stroke_width=stroke, stroke_fill=INK)
-    toggle(W - RIGHT - TW - 8, cy - TH // 2)
+    toggle(1130 - TW, cy - TH // 2)
 
 # Title lockup, kept only where it fits below the rows.
 title = "INCIDENT CONTROL".replace("O", "o")
