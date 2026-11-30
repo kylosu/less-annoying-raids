@@ -129,6 +129,6 @@ public static class RaidFallback
         IEnumerable<string> ignored = Enumerable.Empty<string>();
         if (ignoreArrival) ignored = ignored.Concat(RaidSwitches.TickedArrivalLabels());
         if (ignoreStrategy) ignored = ignored.Concat(RaidSwitches.TickedStrategyLabels());
-        Log.Message($"[Incident Control] No allowed option fits a raid from {parms.faction?.Name ?? "no faction"}, so it ignores: {string.Join(", ", ignored)}");
+        Log.Message($"[Incident Control] No allowed option fits a raid from {parms.faction?.Name ?? "no faction"}, so it ignores: {string.Join(", ", ignored)}"); // not translated
     }
 }

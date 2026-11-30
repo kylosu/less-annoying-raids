@@ -72,6 +72,23 @@ public static class IncidentWorker_RaidEnemy_ResolveRaidStrategy_Patch
     public static void Finalizer() => RaidFallback.Clear();
 }
 
+// Picking a quest raid's faction asks every strategy CanUseWith(parms), before ResolveRaidStrategy runs, so the
+// strategy filter needs the same flag exemption here. The previous value is restored so nothing leaks.
+[HarmonyPatch(typeof(IncidentWorker_RaidEnemy), nameof(IncidentWorker_RaidEnemy.FactionCanBeGroupSource))]
+public static class IncidentWorker_RaidEnemy_FactionCanBeGroupSource_Patch
+{
+    public static void Prefix(IncidentParms parms, out bool __state)
+    {
+        __state = RaidFallback.IgnoreStrategySwitches;
+        if (RaidSwitches.IsQuestRaid(parms))
+        {
+            RaidFallback.IgnoreStrategySwitches = true;
+        }
+    }
+
+    public static void Finalizer(bool __state) => RaidFallback.IgnoreStrategySwitches = __state;
+}
+
 [HarmonyPatch(typeof(IncidentWorker_Raid), nameof(IncidentWorker_Raid.TryResolveRaidArriveMode))]
 public static class IncidentWorker_Raid_TryResolveRaidArriveMode_Patch
 {

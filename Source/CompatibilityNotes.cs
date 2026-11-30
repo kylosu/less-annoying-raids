@@ -25,12 +25,12 @@ public static class CompatibilityNotes
         new("VanillaStorytellersExpanded.WinstonWave", "IncidentControl_WinstonWavesNote"),
     };
 
-    // Runs once language data is loaded, unlike the Mod constructor, so the warning can use the translated note.
+    // Log text stays English; the translated note is on the settings page.
     static CompatibilityNotes()
     {
         foreach (Note note in Active())
         {
-            Log.Warning("[Incident Control] " + note.TextKey.Translate());
+            Log.Warning("[Incident Control] " + note.PackageId + " is active; its raids are not governed by the raid switches."); // not translated
         }
     }
 
