@@ -60,12 +60,12 @@ def toggle(x, y, on=False):
 label_font = ImageFont.truetype(font, 78)
 for i, text in enumerate(ROWS):
     y = TOP + i * (ROW_H + ROW_GAP)
-    d.rounded_rectangle((LEFT - 20, y, 1150, y + ROW_H), radius=24, fill=PANEL)
+    d.rounded_rectangle((LEFT - 20, y, W - RIGHT + 20, y + ROW_H), radius=24, fill=PANEL)
     cy = y + ROW_H // 2
     stroke = 8
     d.text((LEFT + 8 + 4, cy + 4), text, font=label_font, anchor="lm", fill=INK, stroke_width=stroke, stroke_fill=INK)
     d.text((LEFT + 8, cy), text, font=label_font, anchor="lm", fill=CREAM, stroke_width=stroke, stroke_fill=INK)
-    toggle(1130 - TW, cy - TH // 2, on=(i == 1))
+    toggle(W - RIGHT - 8 - TW, cy - TH // 2, on=(i == 1))
 
 # Title lockup, kept only where it fits below the rows.
 title = "INCIDENT CONTROL".replace("O", "o")
@@ -77,7 +77,6 @@ stroke = max(4, f.size // 12)
 d.text((50 + stroke, ty + stroke + 2), title, font=f, fill=INK, stroke_width=stroke, stroke_fill=INK)
 d.text((50, ty), title, font=f, fill=accent, stroke_width=stroke, stroke_fill=INK)
 
-thumb.draw_version(im, "1.7", font, 1.0)
 
 args.output.parent.mkdir(parents=True, exist_ok=True)
 im.convert("RGB").save(args.output, optimize=True)
