@@ -1,4 +1,4 @@
-# Incident Control
+# Less Annoying Raids
 
 The player's controls over which storyteller events happen and how raids arrive.
 

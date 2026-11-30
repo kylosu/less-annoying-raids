@@ -1,4 +1,4 @@
-# Spec: Incident Control first release
+# Spec: Less Annoying Raids first release
 
 Status: ready for build tickets
 Map: [map.md](map.md). Every decision below links the ticket that holds its reasoning.
@@ -23,7 +23,7 @@ Scope: [Cut the first release to seven switches](16-rescope-to-seven-switches.md
 
 ## Settings
 
-- `IncidentControlSettings` holds seven `bool` fields, saved with `Scribe_Values.Look` under stable names. Settings are global ([Where settings are stored](04-settings-scope.md)).
+- `LessAnnoyingRaidsSettings` holds seven `bool` fields, saved with `Scribe_Values.Look` under stable names. Settings are global ([Where settings are stored](04-settings-scope.md)).
 - Arrival modes and strategies are matched by `defName`, so a mod that removes or renames a def leaves nothing to crash on ([Which mods patch the same methods](09-overlapping-mods.md)).
 - The settings page is one `Listing_Standard` with three headings: Raids, Events, Infestations. Each switch is a checkbox with a tooltip:
   - **Block drop pods inside the base** is greyed out and shown ticked while **Block drop pod raids** is ticked, since it's already covered. Its own saved value is kept.
@@ -35,7 +35,7 @@ Scope: [Cut the first release to seven switches](16-rescope-to-seven-switches.md
   - Winston Waves (`VanillaStorytellersExpanded.WinstonWave`, from the installed copy): "Winston Waves is loaded. Its waves aren't blocked by these switches."
   - The Incident Tweaker note from that ticket is dropped: with no incident list, the two mods barely overlap.
   - One `Log.Warning` at startup per detected mod, saying the same.
-- All player-facing text goes through `Translate()` with `IncidentControl_` keys in `Languages/English/Keyed/IncidentControl.xml`.
+- All player-facing text goes through `Translate()` with `LessAnnoyingRaids_` keys in `Languages/English/Keyed/LessAnnoyingRaids.xml`.
 
 ## Raid switches
 

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Verse;
 
-namespace IncidentControl;
+namespace LessAnnoyingRaids;
 
 // Mods whose raids these switches don't govern. Each gets a note on the settings page and one warning at startup.
 [StaticConstructorOnStartup]
@@ -21,8 +21,8 @@ public static class CompatibilityNotes
 
     private static readonly Note[] Notes =
     {
-        new("Torann.RimWar", "IncidentControl_RimWarNote"),
-        new("VanillaStorytellersExpanded.WinstonWave", "IncidentControl_WinstonWavesNote"),
+        new("Torann.RimWar", "LessAnnoyingRaids_RimWarNote"),
+        new("VanillaStorytellersExpanded.WinstonWave", "LessAnnoyingRaids_WinstonWavesNote"),
     };
 
     // Log text stays English; the translated note is on the settings page.
@@ -30,7 +30,7 @@ public static class CompatibilityNotes
     {
         foreach (Note note in Active())
         {
-            Log.Warning("[Incident Control] " + note.PackageId + " is active; its raids are not governed by the raid switches."); // not translated
+            Log.Warning("[Less Annoying Raids] " + note.PackageId + " is active; its raids are not governed by the raid switches."); // not translated
         }
     }
 

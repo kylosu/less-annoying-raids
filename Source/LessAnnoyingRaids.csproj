@@ -1,13 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
     1.7 (default): net9.0 against the installed RimWorld 1.7, output to 1.7/Assemblies.
-      dotnet build Source/IncidentControl.csproj -c Release
+      dotnet build Source/LessAnnoyingRaids.csproj -c Release
     1.6: net472 against Krafs.Rimworld.Ref 1.6.4871, output to 1.6/Assemblies.
-      dotnet build Source/IncidentControl.csproj -c Release -p:RimWorldVersion=1.6
+      dotnet build Source/LessAnnoyingRaids.csproj -c Release -p:RimWorldVersion=1.6
   -->
   <PropertyGroup>
-    <AssemblyName>IncidentControl</AssemblyName>
-    <RootNamespace>IncidentControl</RootNamespace>
+    <AssemblyName>LessAnnoyingRaids</AssemblyName>
+    <RootNamespace>LessAnnoyingRaids</RootNamespace>
     <LangVersion>12</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>

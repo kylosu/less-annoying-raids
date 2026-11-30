@@ -4,7 +4,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace IncidentControl;
+namespace LessAnnoyingRaids;
 
 // When the player's switches leave a raid no strategy or arrival mode that fits its faction and map, that raid alone
 // ignores some of the switches, so vanilla's selection still succeeds and never logs its "defaulting to" error.
@@ -29,7 +29,7 @@ public static class RaidFallback
 
     public static void RelaxForStrategy(IncidentParms parms, PawnGroupKindDef groupKind)
     {
-        IncidentControlSettings settings = IncidentControlMod.Settings;
+        LessAnnoyingRaidsSettings settings = LessAnnoyingRaidsMod.Settings;
         if (!settings.AnyArrivalSwitch && !settings.AnyStrategySwitch)
         {
             return;
@@ -55,7 +55,7 @@ public static class RaidFallback
     // Safety net for the arrival mode on its own (step 1 only), for raids whose strategy was already chosen.
     public static void RelaxForArrival(IncidentParms parms)
     {
-        if (!IncidentControlMod.Settings.AnyArrivalSwitch || AnyArrivalModeUsable(parms))
+        if (!LessAnnoyingRaidsMod.Settings.AnyArrivalSwitch || AnyArrivalModeUsable(parms))
         {
             return;
         }
@@ -129,6 +129,6 @@ public static class RaidFallback
         IEnumerable<string> ignored = Enumerable.Empty<string>();
         if (ignoreArrival) ignored = ignored.Concat(RaidSwitches.TickedArrivalLabels());
         if (ignoreStrategy) ignored = ignored.Concat(RaidSwitches.TickedStrategyLabels());
-        Log.Message($"[Incident Control] No allowed option fits a raid from {parms.faction?.Name ?? "no faction"}, so it ignores: {string.Join(", ", ignored)}"); // not translated
+        Log.Message($"[Less Annoying Raids] No allowed option fits a raid from {parms.faction?.Name ?? "no faction"}, so it ignores: {string.Join(", ", ignored)}"); // not translated
     }
 }

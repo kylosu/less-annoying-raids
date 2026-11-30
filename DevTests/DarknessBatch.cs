@@ -2,16 +2,16 @@ using System.Collections.Generic;
 using RimWorldDevTests;
 using Verse;
 
-namespace IncidentControl.DevTests;
+namespace LessAnnoyingRaids.DevTests;
 
 // Hives only in the dark (spec: Darkness rule, and the Testing table row). Both private methods are checked through the game's
 // public callers, so a call the JIT inlined past Harmony would show as a lit cell getting through.
 public sealed class DarknessBatch : Batch
 {
-    private const string P = "incidentcontrol.darkness.";
+    private const string P = "lessannoyingraids.darkness.";
     private const string Fixture = P + "lamp-fixture", Cells = P + "infestation-cells", Spread = P + "hive-spread", NoErrors = P + "no-mod-errors";
 
-    public override string Id => "incidentcontrol-darkness";
+    public override string Id => "lessannoyingraids-darkness";
     public override int SegmentCount => 1;
 
     public override IReadOnlyList<PlannedCase> Plan => new[]

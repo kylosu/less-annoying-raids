@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Developer-only in-game tests (TESTING.md). Builds to work/devtests, outside the runtime package. -->
   <PropertyGroup>
-    <AssemblyName>IncidentControl.DevTests</AssemblyName>
-    <RootNamespace>IncidentControl.DevTests</RootNamespace>
+    <AssemblyName>LessAnnoyingRaids.DevTests</AssemblyName>
+    <RootNamespace>LessAnnoyingRaids.DevTests</RootNamespace>
     <OutputPath>..\work\devtests\</OutputPath>
-    <DevTestsProductionDll>..\1.7\Assemblies\IncidentControl.dll</DevTestsProductionDll>
+    <DevTestsProductionDll>..\1.7\Assemblies\LessAnnoyingRaids.dll</DevTestsProductionDll>
     <RimWorldDevTestsProps Condition="'$(RimWorldDevTestsProps)' == ''">..\..\RimWorldDevTests\RimWorldDevTests.props</RimWorldDevTestsProps>
   </PropertyGroup>
   <Import Project="$(RimWorldDevTestsProps)" />

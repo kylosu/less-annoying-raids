@@ -1,6 +1,6 @@
-# Incident Control
+# Less Annoying Raids
 
-Incident Control lets you block the raid types and events you hate and leave the rest of the storyteller alone. It adds seven checkboxes to the mod settings, all off by default, for RimWorld 1.6 and 1.7. Harmony is the only dependency.
+Less Annoying Raids lets you block the raid types and events you hate and leave the rest of the storyteller alone. It adds seven checkboxes to the mod settings, all off by default, for RimWorld 1.6 and 1.7. Harmony is the only dependency.
 
 ## Features
 
@@ -16,7 +16,7 @@ The mod patches the game's choices as they are made, so it adds no defs. It save
 
 ## Usage
 
-Open Options, then Mod settings, then Incident Control, and tick the switches you want. Settings are global, not per save.
+Open Options, then Mod settings, then Less Annoying Raids, and tick the switches you want. Settings are global, not per save.
 
 ## Limits
 
@@ -27,20 +27,20 @@ Open Options, then Mod settings, then Incident Control, and tick the switches yo
 
 ## Installation
 
-Subscribe on the Steam Workshop, or copy the mod folder into `RimWorld/Mods`. Harmony must load before Incident Control.
+Subscribe on the Steam Workshop, or copy the mod folder into `RimWorld/Mods`. Harmony must load before Less Annoying Raids.
 
 ## Building from source
 
 Requires the .NET SDK.
 
-- RimWorld 1.7: `dotnet build Source/IncidentControl.csproj -c Release`
-- RimWorld 1.6: `dotnet build Source/IncidentControl.csproj -c Release -p:RimWorldVersion=1.6`
+- RimWorld 1.7: `dotnet build Source/LessAnnoyingRaids.csproj -c Release`
+- RimWorld 1.6: `dotnet build Source/LessAnnoyingRaids.csproj -c Release -p:RimWorldVersion=1.6`
 
-Output goes to `1.7/Assemblies` and `1.6/Assemblies`. `deploy.ps1` copies both builds to `RimWorld/Mods/IncidentControl`.
+Output goes to `1.7/Assemblies` and `1.6/Assemblies`. `deploy.ps1` copies both builds to `RimWorld/Mods/LessAnnoyingRaids`.
 
 ## Credits
 
-Incident Control is written from scratch. Incident Tweaker by another author covers similar ground, and its source was not used.
+Less Annoying Raids is written from scratch. Incident Tweaker by another author covers similar ground, and its source was not used.
 
 ## License
 
@@ -54,4 +54,4 @@ Support me on Ko-fi, or ask about my mods on Discord.
 
 [![Support me on Ko-fi](https://img.shields.io/badge/Support_me_on_Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/I7L525WMJ6)
 [![Discord](https://img.shields.io/badge/Discord-Join_the_server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/jSdyTbSYWQ)
-[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/KyleMHB/incident-control)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/KyleMHB/less-annoying-raids)

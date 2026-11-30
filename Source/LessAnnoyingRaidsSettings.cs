@@ -1,10 +1,10 @@
 using Verse;
 
-namespace IncidentControl;
+namespace LessAnnoyingRaids;
 
 // Global settings, saved by the game's mod settings file. Every switch defaults to false, which is vanilla.
 // The Scribe names are stable: renaming one would reset that switch for every player.
-public class IncidentControlSettings : ModSettings
+public class LessAnnoyingRaidsSettings : ModSettings
 {
     public bool blockDropPods;
     public bool blockDropPodsInBase;

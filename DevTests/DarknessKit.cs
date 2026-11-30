@@ -6,7 +6,7 @@ using RimWorld;
 using RimWorldDevTests;
 using Verse;
 
-namespace IncidentControl.DevTests;
+namespace LessAnnoyingRaids.DevTests;
 
 // A roofed room with one powered lamp: roofed, so the sky adds no light, and the lamp lights some cells above the 0.3 line
 // and leaves the far cells below it. Glow is measured, never assumed, so the cases hold whatever the time of day.

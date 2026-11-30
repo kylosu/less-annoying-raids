@@ -6,21 +6,21 @@ using RimWorld;
 using RimWorld.Planet;
 using RimWorldDevTests;
 using Verse;
-using static IncidentControl.DevTests.RaidKit;
+using static LessAnnoyingRaids.DevTests.RaidKit;
 
-namespace IncidentControl.DevTests;
+namespace LessAnnoyingRaids.DevTests;
 
-// Expected values: the Testing table in .scratch/incident-control/spec.md. Raids are resolved through the game's own selection
+// Expected values: the Testing table in .scratch/less-annoying-raids/spec.md. Raids are resolved through the game's own selection
 // steps (RaidKit), so the mod's patches act exactly where they do in play; nothing is spawned, except that the fallback case
 // generates (and discards) one raid's pawns on an orbit map.
 public sealed class SwitchesBatch : Batch
 {
-    private const string P = "incidentcontrol.switches.";
+    private const string P = "lessannoyingraids.switches.";
     private const string Patches = P + "patches-attached", Fixture = P + "raid-fixture", DropPods = P + "drop-pods",
         InBase = P + "drop-pods-in-base", Strategies = P + "strategies", Quests = P + "quest-raids", Fallback = P + "fallback-orbit",
         Mech = P + "mech-clusters", Persist = P + "settings-persist", NoErrors = P + "no-mod-errors";
 
-    public override string Id => "incidentcontrol-switches";
+    public override string Id => "lessannoyingraids-switches";
     public override int SegmentCount => 1;
 
     public override IReadOnlyList<PlannedCase> Plan => new[]
@@ -48,8 +48,8 @@ public sealed class SwitchesBatch : Batch
         // ---- Patches --------------------------------------------------------------------------------------------------------
         {
             var c = ctx.Begin(Patches);
-            var counts = Kit.PatchCounts(IncidentControlMod.HarmonyId);
-            var expected = typeof(IncidentControlMod).Assembly.GetTypes()
+            var counts = Kit.PatchCounts(LessAnnoyingRaidsMod.HarmonyId);
+            var expected = typeof(LessAnnoyingRaidsMod).Assembly.GetTypes()
                 .Where(t => t.GetCustomAttributes(typeof(HarmonyPatch), false).Any())
                 .SelectMany(t => new[] { "Prefix", "Postfix", "Finalizer", "Transpiler" }
                     .Where(n => t.GetMethod(n, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static) != null)
@@ -58,7 +58,7 @@ public sealed class SwitchesBatch : Batch
             c.Observe("patchMethodsDeclared", expected.Count).Observe("patchMethodsAttached", counts.Count);
             c.Step(expected.Count == 13, "the assembly declares the 13 patch methods of the spec (found " + expected.Count + ")");
             foreach (var name in expected)
-                c.Step(counts.TryGetValue(name, out int n) && n >= 1, name.Replace("IncidentControl.", "") + " is attached");
+                c.Step(counts.TryGetValue(name, out int n) && n >= 1, name.Replace("LessAnnoyingRaids.", "") + " is attached");
             c.Conclude();
         }
 
@@ -124,7 +124,7 @@ public sealed class SwitchesBatch : Batch
         if (!ctx.SkipUnlessPassed(Strategies, Fixture))
         {
             var c = ctx.Begin(Strategies);
-            var rows = new (string label, Action<IncidentControlSettings> tick, string[] names)[]
+            var rows = new (string label, Action<LessAnnoyingRaidsSettings> tick, string[] names)[]
             {
                 ("Block sieges", s => s.blockSieges = true, SiegeStrategies),
                 ("Block sappers", s => s.blockSappers = true, SapperStrategies),
@@ -252,7 +252,7 @@ public sealed class SwitchesBatch : Batch
         string thrown = null;
         try { generated = worker.TryGenerateRaidInfo(parms, out pawns, debugTest: true); }
         catch (Exception e) { thrown = e.GetType().Name + ": " + e.Message; }
-        var lines = Log.Messages.Where(m => !seen.Contains(m) && (m.text ?? "").Contains("[Incident Control]")).Select(m => m.text).ToList();
+        var lines = Log.Messages.Where(m => !seen.Contains(m) && (m.text ?? "").Contains("[Less Annoying Raids]")).Select(m => m.text).ToList();
         c.Observe("raid", $"{parms.raidArrivalMode?.defName}/{parms.raidStrategy?.defName}").Observe("logLines", lines.Count);
         foreach (var line in lines) c.Evidence(line);
         c.Step(thrown == null, "generating the raid threw nothing" + (thrown != null ? " (" + thrown + ")" : ""));
@@ -261,10 +261,10 @@ public sealed class SwitchesBatch : Batch
         c.Step(parms.raidArrivalMode != null && DropModes.Contains(parms.raidArrivalMode.defName), "it arrives by drop pod: " + parms.raidArrivalMode?.defName);
         var blockedStrategies = SiegeStrategies.Concat(SapperStrategies).Concat(BreachStrategies);
         c.Step(parms.raidStrategy != null && !blockedStrategies.Contains(parms.raidStrategy.defName), "the strategy is still an allowed one: " + parms.raidStrategy?.defName);
-        string dropLabel = "IncidentControl_BlockDropPods".Translate().ToString();
+        string dropLabel = "LessAnnoyingRaids_BlockDropPods".Translate().ToString();
         c.Step(lines.Count >= 1 && lines.Any(l => l.Contains(dropLabel)), "the dev log line names the ignored switch \"" + dropLabel + "\"");
-        foreach (var key in new[] { "IncidentControl_BlockSieges", "IncidentControl_BlockSappers", "IncidentControl_BlockBreachRaids" })
-            c.Step(!lines.Any(l => l.Contains(key.Translate().ToString())), "the line does not name the strategy switch " + key.Replace("IncidentControl_", ""));
+        foreach (var key in new[] { "LessAnnoyingRaids_BlockSieges", "LessAnnoyingRaids_BlockSappers", "LessAnnoyingRaids_BlockBreachRaids" })
+            c.Step(!lines.Any(l => l.Contains(key.Translate().ToString())), "the line does not name the strategy switch " + key.Replace("LessAnnoyingRaids_", ""));
         c.Step(!RaidFallback.IgnoreArrivalSwitches && !RaidFallback.IgnoreStrategySwitches, "no relaxation flag is left set afterwards");
         if (pawns != null)
             foreach (var pawn in pawns) Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.Discard);
@@ -328,7 +328,7 @@ public sealed class SwitchesBatch : Batch
     private void PersistCase(BatchContext ctx)
     {
         var c = ctx.Begin(Persist);
-        var mod = LoadedModManager.GetMod<IncidentControlMod>();
+        var mod = LoadedModManager.GetMod<LessAnnoyingRaidsMod>();
         var patterns = new[] { new[] { true, false, true, false, true, false, true }, new[] { false, true, false, true, false, true, false } };
         foreach (var pattern in patterns)
         {
@@ -337,7 +337,7 @@ public sealed class SwitchesBatch : Batch
             ModHarness.SettingsFileTouched = true;
             // Change the live values, so only the file can supply the pattern.
             ModHarness.WriteSwitches(ModHarness.Settings, pattern.Select(v => !v).ToArray());
-            var read = LoadedModManager.ReadModSettings<IncidentControlSettings>(mod.Content.FolderName, mod.GetType().Name);
+            var read = LoadedModManager.ReadModSettings<LessAnnoyingRaidsSettings>(mod.Content.FolderName, mod.GetType().Name);
             var back = ModHarness.ReadSwitches(read);
             string text = string.Join("", pattern.Select(v => v ? "1" : "0"));
             c.Step(back.SequenceEqual(pattern), "pattern " + text + " comes back from the settings file as " + string.Join("", back.Select(v => v ? "1" : "0")));

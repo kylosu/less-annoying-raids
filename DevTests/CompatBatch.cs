@@ -4,18 +4,18 @@ using RimWorld;
 using RimWorld.Planet;
 using RimWorldDevTests;
 using Verse;
-using static IncidentControl.DevTests.RaidKit;
+using static LessAnnoyingRaids.DevTests.RaidKit;
 
-namespace IncidentControl.DevTests;
+namespace LessAnnoyingRaids.DevTests;
 
 // The settings page, and raid generation with a switch ticked. Runs in the default set and in the unmapped `vee` set
-// (`run incidentcontrol-compat --mods vee`) for the Vanilla Events Expanded check.
+// (`run lessannoyingraids-compat --mods vee`) for the Vanilla Events Expanded check.
 public sealed class CompatBatch : Batch
 {
-    private const string P = "incidentcontrol.compat.";
+    private const string P = "lessannoyingraids.compat.";
     private const string PageOpens = P + "settings-page-opens", RaidsGenerate = P + "raids-generate", NoErrors = P + "no-mod-errors";
 
-    public override string Id => "incidentcontrol-compat";
+    public override string Id => "lessannoyingraids-compat";
     public override int SegmentCount => 1;
 
     public override IReadOnlyList<PlannedCase> Plan => new[]
@@ -36,7 +36,7 @@ public sealed class CompatBatch : Batch
         // ---- Settings page --------------------------------------------------------------------------------------------------
         {
             var c = ctx.Begin(PageOpens);
-            var mod = LoadedModManager.GetMod<IncidentControlMod>();
+            var mod = LoadedModManager.GetMod<LessAnnoyingRaidsMod>();
             long errorsBefore = CaseErrors.Mark;
             foreach (bool all in new[] { true, false })
             {

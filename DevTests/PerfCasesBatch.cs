@@ -5,20 +5,20 @@ using HarmonyLib;
 using RimWorld;
 using RimWorldDevTests;
 using Verse;
-using static IncidentControl.DevTests.RaidKit;
+using static LessAnnoyingRaids.DevTests.RaidKit;
 
-namespace IncidentControl.DevTests;
+namespace LessAnnoyingRaids.DevTests;
 
 // Targeted timing of the three patched paths (guide perf), run in the normal mod set with a Stopwatch. The shared `perf` batch
 // gives the tick baseline separately. The spec sets no budget; the budgets below are this batch's own, stated per case: each
 // is a small fraction of what a player would notice, since many mods load together.
 public sealed class PerfCasesBatch : Batch
 {
-    private const string P = "incidentcontrol.perf.";
+    private const string P = "lessannoyingraids.perf.";
     private const string CanUseWith = "perf.arrival-can-use-with", ScoreAt = "perf.get-score-at", CanFireNow = "perf.can-fire-now",
         AfterTiming = P + "darkness-after-timing", NoErrors = P + "no-mod-errors";
 
-    public override string Id => "incidentcontrol-perf";
+    public override string Id => "lessannoyingraids-perf";
     public override int SegmentCount => 1;
 
     public override IReadOnlyList<PlannedCase> Plan => new[]

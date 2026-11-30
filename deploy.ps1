@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 $sharedRoot = if ($env:RIMWORLD_SHARED_ROOT) { $env:RIMWORLD_SHARED_ROOT } else { Join-Path $PSScriptRoot "..\_Shared" }
 . (Join-Path $sharedRoot "RimWorldModTools.ps1")
 
-$project = Join-Path $PSScriptRoot "Source\IncidentControl.csproj"
+$project = Join-Path $PSScriptRoot "Source\LessAnnoyingRaids.csproj"
 
 if (-not $Skip16) {
     Invoke-RimWorldDotNetBuild -ProjectPath $project -BuildArguments @('/p:UseSharedCompilation=false', '/p:RimWorldVersion=1.6')
@@ -17,7 +17,7 @@ $folders = @("About", "1.6", "1.7", "Defs", "Patches", "Languages", "Textures") 
     Where-Object { Test-Path -LiteralPath (Join-Path $PSScriptRoot $_) }
 
 Invoke-RimWorldModDeploy `
-    -ModName "IncidentControl" `
+    -ModName "LessAnnoyingRaids" `
     -SourceRoot $PSScriptRoot `
     -BuildPath $project `
     -Configuration "Release" `

@@ -2,7 +2,7 @@ using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace IncidentControl;
+namespace LessAnnoyingRaids;
 
 // The darkness rule. Both patches only ever turn a result into false or 0 at Priority.Last, so another mod's veto
 // is never overridden, and they have no side effects. TrySpawnChildHive is deliberately not patched: map generation
@@ -14,7 +14,7 @@ public static class DarknessRule
 
     public static bool IsLit(IntVec3 cell, Map map)
     {
-        return IncidentControlMod.Settings.darknessRule && map.glowGrid.GroundGlowAt(cell) > LitGlowThreshold;
+        return LessAnnoyingRaidsMod.Settings.darknessRule && map.glowGrid.GroundGlowAt(cell) > LitGlowThreshold;
     }
 }
 

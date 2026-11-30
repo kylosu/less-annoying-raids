@@ -18,7 +18,7 @@ Seven checkboxes in the mod settings, all off by default. The mod patches the ga
 [/list]
 
 [h1]How to Use[/h1]
-Open Options, then Mod settings, then Incident Control, and tick the switches you want. Settings are global and apply to every save. Changes take effect for the next raid or event.
+Open Options, then Mod settings, then Less Annoying Raids, and tick the switches you want. Settings are global and apply to every save. Changes take effect for the next raid or event.
 
 [h1]Requirements[/h1]
 [list]
@@ -41,8 +41,8 @@ You can add the mod to an existing save or remove it from one. It writes nothing
 Released under the GNU General Public License v3.0. Commercial use is allowed. Distributed modified versions must remain under GPLv3 and make corresponding source available as required by the license.
 
 [h1]Links[/h1]
-Support me on Ko-fi, or ask about my mods on Discord. To report a bug, post the game's Player.log and your mod list on Discord or on [url=https://github.com/KyleMHB/incident-control/issues]GitHub Issues[/url].
+Support me on Ko-fi, or ask about my mods on Discord. To report a bug, post the game's Player.log and your mod list on Discord or on [url=https://github.com/KyleMHB/less-annoying-raids/issues]GitHub Issues[/url].
 
 [url=https://ko-fi.com/I7L525WMJ6][img]https://img.shields.io/badge/Support_me_on_Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white[/img][/url]
 [url=https://discord.gg/jSdyTbSYWQ][img]https://img.shields.io/badge/Discord-Join_the_server-5865F2?style=for-the-badge&logo=discord&logoColor=white[/img][/url]
-[url=https://github.com/KyleMHB/incident-control][img]https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white[/img][/url]
+[url=https://github.com/KyleMHB/less-annoying-raids][img]https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white[/img][/url]

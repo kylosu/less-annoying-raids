@@ -1,16 +1,16 @@
 {
-  "name": "Incident Control",
-  "argPrefix": "ic",
-  "modDir": "E:/Steam/steamapps/common/RimWorld/Mods/IncidentControl",
-  "productionDll": "1.7/Assemblies/IncidentControl.dll",
-  "devBuild": "work/devtests/IncidentControl.DevTests.dll",
-  "devProject": "DevTests/IncidentControl.DevTests.csproj",
-  "evidenceFolder": "IncidentControlTests",
+  "name": "Less Annoying Raids",
+  "argPrefix": "lar",
+  "modDir": "E:/Steam/steamapps/common/RimWorld/Mods/LessAnnoyingRaids",
+  "productionDll": "1.7/Assemblies/LessAnnoyingRaids.dll",
+  "devBuild": "work/devtests/LessAnnoyingRaids.DevTests.dll",
+  "devProject": "DevTests/LessAnnoyingRaids.DevTests.csproj",
+  "evidenceFolder": "LessAnnoyingRaidsTests",
   "runtimeFolders": ["About", "1.6", "1.7", "Languages"],
   "runtimeFiles": ["LoadFolders.xml"],
   "modSets": {
-    "default": ["brrainz.harmony", "ludeon.rimworld", "ludeon.rimworld.royalty", "ludeon.rimworld.ideology", "ludeon.rimworld.biotech", "ludeon.rimworld.anomaly", "ludeon.rimworld.odyssey", "kylemhb.incidentcontrol"],
-    "perf": ["brrainz.harmony", "dubwise.dubsperformanceanalyzer.steam", "ludeon.rimworld", "ludeon.rimworld.royalty", "ludeon.rimworld.ideology", "ludeon.rimworld.biotech", "ludeon.rimworld.anomaly", "ludeon.rimworld.odyssey", "kylemhb.incidentcontrol"],
-    "vee": ["brrainz.harmony", "ludeon.rimworld", "ludeon.rimworld.royalty", "ludeon.rimworld.ideology", "ludeon.rimworld.biotech", "ludeon.rimworld.anomaly", "ludeon.rimworld.odyssey", "oskarpotocki.vanillafactionsexpanded.core", "vanillaexpanded.vee", "kylemhb.incidentcontrol"]
+    "default": ["brrainz.harmony", "ludeon.rimworld", "ludeon.rimworld.royalty", "ludeon.rimworld.ideology", "ludeon.rimworld.biotech", "ludeon.rimworld.anomaly", "ludeon.rimworld.odyssey", "kylemhb.lessannoyingraids"],
+    "perf": ["brrainz.harmony", "dubwise.dubsperformanceanalyzer.steam", "ludeon.rimworld", "ludeon.rimworld.royalty", "ludeon.rimworld.ideology", "ludeon.rimworld.biotech", "ludeon.rimworld.anomaly", "ludeon.rimworld.odyssey", "kylemhb.lessannoyingraids"],
+    "vee": ["brrainz.harmony", "ludeon.rimworld", "ludeon.rimworld.royalty", "ludeon.rimworld.ideology", "ludeon.rimworld.biotech", "ludeon.rimworld.anomaly", "ludeon.rimworld.odyssey", "oskarpotocki.vanillafactionsexpanded.core", "vanillaexpanded.vee", "kylemhb.lessannoyingraids"]
   }
 }

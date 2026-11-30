@@ -3,7 +3,7 @@ using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace IncidentControl;
+namespace LessAnnoyingRaids;
 
 // Filters only ever set a result to false or 0, at Priority.Last, so another mod's veto is never overridden. They
 // have no side effects, because progression storytellers call these methods to simulate raids.

@@ -1,0 +1,1 @@
+First release. Seven switches in the mod settings: block drop pod raids, drop pods inside the base, sieges, sappers, breach raids and mech clusters, plus a rule that keeps insect hives to dark places. All are off by default. Quests still run the events they include, and you can add the mod to or remove it from a save.

@@ -58,7 +58,7 @@ def toggle(x, y, on=False):
 
 
 # Title plate first: the largest, highest-contrast element, so it reads before the rows.
-title = "INCIDENT CONTROL".replace("O", "o")
+title = "LESS ANNOYING RAIDS".replace("O", "o")
 f = ImageFont.truetype(font, 130)
 while f.getlength(title) > W - 150:
     f = ImageFont.truetype(font, f.size - 2)

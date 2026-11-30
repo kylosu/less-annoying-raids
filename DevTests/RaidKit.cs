@@ -4,7 +4,7 @@ using System.Linq;
 using RimWorld;
 using Verse;
 
-namespace IncidentControl.DevTests;
+namespace LessAnnoyingRaids.DevTests;
 
 // Raid setup shared by the cases. Raids are resolved through the game's public selection steps, ResolveRaidStrategy and
 // TryResolveRaidArriveMode, which is where the mod's patches act; no raiders are spawned.

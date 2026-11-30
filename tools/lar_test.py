@@ -1,8 +1,8 @@
-"""Incident Control adapter for the shared RimWorldDevTests launcher: every command passes through with this mod's config.
+"""Less Annoying Raids adapter for the shared RimWorldDevTests launcher: every command passes through with this mod's config.
 
-  python tools/ic_test.py status
-  python tools/ic_test.py run incidentcontrol-switches --seed 1
-  python tools/ic_test.py close-session
+  python tools/lar_test.py status
+  python tools/lar_test.py run lessannoyingraids-switches --seed 1
+  python tools/lar_test.py close-session
 
 The harness is found through RIMWORLD_DEV_TESTS_ROOT, then as a RimWorldDevTests folder next to the mod or next to a parent
 of it (which covers a git worktree under .claude/worktrees), then in the Templates checkout.

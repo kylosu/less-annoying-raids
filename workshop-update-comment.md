@@ -1,0 +1,1 @@
+Less Annoying Raids 1.0.0 is out for RimWorld 1.6 and 1.7. Tick the switches you want under Options, Mod settings, Less Annoying Raids. If a raid or event you blocked still shows up, post here with your mod list and what happened.

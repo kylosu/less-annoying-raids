@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LessAnnoyingRaids_SettingsCategory>Less Annoying Raids</LessAnnoyingRaids_SettingsCategory>
+
+  <!-- Compatibility notes, shown only while the mod is active -->
+  <LessAnnoyingRaids_RimWarNote>Rim War is loaded. It replaces most storyteller raids with its own warbands, which these switches don't block. Arrival-mode and strategy switches may not apply to warbands.</LessAnnoyingRaids_RimWarNote>
+  <LessAnnoyingRaids_WinstonWavesNote>Winston Waves is loaded. Its waves aren't blocked by these switches.</LessAnnoyingRaids_WinstonWavesNote>
+
+  <!-- Headings -->
+  <LessAnnoyingRaids_RaidsHeading>Raids</LessAnnoyingRaids_RaidsHeading>
+  <LessAnnoyingRaids_EventsHeading>Events</LessAnnoyingRaids_EventsHeading>
+  <LessAnnoyingRaids_InfestationsHeading>Infestations</LessAnnoyingRaids_InfestationsHeading>
+
+  <!-- Raids -->
+  <LessAnnoyingRaids_BlockDropPods>Block drop pod raids</LessAnnoyingRaids_BlockDropPods>
+  <LessAnnoyingRaids_BlockDropPodsTip>Raiders never arrive in drop pods, whether at the map edge or inside the base. Quest raids still can.</LessAnnoyingRaids_BlockDropPodsTip>
+  <LessAnnoyingRaids_BlockDropPodsInBase>Block drop pods inside the base</LessAnnoyingRaids_BlockDropPodsInBase>
+  <LessAnnoyingRaids_BlockDropPodsInBaseTip>Raiders never drop onto your colony or scatter in pods across the map. Drop pods at the map edge are still allowed. Quest raids still can.</LessAnnoyingRaids_BlockDropPodsInBaseTip>
+  <LessAnnoyingRaids_BlockDropPodsInBaseCovered>Already covered by Block drop pod raids.</LessAnnoyingRaids_BlockDropPodsInBaseCovered>
+  <LessAnnoyingRaids_BlockSieges>Block sieges</LessAnnoyingRaids_BlockSieges>
+  <LessAnnoyingRaids_BlockSiegesTip>Raiders never set up a siege camp with mortars. Sieges only happen on surface maps, and only from factions that can besiege.</LessAnnoyingRaids_BlockSiegesTip>
+  <LessAnnoyingRaids_BlockSappers>Block sappers</LessAnnoyingRaids_BlockSappers>
+  <LessAnnoyingRaids_BlockSappersTip>Raiders never dig through walls and rock to reach your colony.</LessAnnoyingRaids_BlockSappersTip>
+  <LessAnnoyingRaids_BlockBreachRaids>Block breach raids</LessAnnoyingRaids_BlockBreachRaids>
+  <LessAnnoyingRaids_BlockBreachRaidsTip>Raiders never come with breaching weapons to break through your walls.</LessAnnoyingRaids_BlockBreachRaidsTip>
+  <LessAnnoyingRaids_RaidFallbackNote>If no allowed option fits a raid, it ignores some of these switches for that raid, so it still happens.</LessAnnoyingRaids_RaidFallbackNote>
+
+  <!-- Events -->
+  <LessAnnoyingRaids_BlockMechClusters>Block mech clusters</LessAnnoyingRaids_BlockMechClusters>
+  <LessAnnoyingRaids_BlockMechClustersTip>Mech clusters never land from the storyteller or other random sources. Quests can still bring one.</LessAnnoyingRaids_BlockMechClustersTip>
+
+  <!-- Infestations -->
+  <LessAnnoyingRaids_DarknessRule>Hives only in the dark</LessAnnoyingRaids_DarknessRule>
+  <LessAnnoyingRaids_DarknessRuleTip>Hives can only appear or spread where colonists would call it dark. Glow pods from hives count as light.</LessAnnoyingRaids_DarknessRuleTip>
+</LanguageData>
