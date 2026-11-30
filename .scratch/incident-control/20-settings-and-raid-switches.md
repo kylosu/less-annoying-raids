@@ -2,7 +2,7 @@
 
 Type: build
 Status: open
-Assignee:
+Assignee: implementer (opus)
 Blocked by: none
 Recommended model: opus
 
