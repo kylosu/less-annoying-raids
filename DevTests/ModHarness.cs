@@ -23,7 +23,7 @@ public sealed class ModHarness : HarnessSettings
     public override string[] RuntimeFiles => new[] { "LoadFolders.xml" };
     public override int DefaultMapSize => 100;
 
-    public override IEnumerable<Batch> CreateBatches() => new Batch[] { new SwitchesBatch(), new DarknessBatch(), new PerfCasesBatch(), new CompatBatch() };
+    public override IEnumerable<Batch> CreateBatches() => new Batch[] { new SwitchesBatch(), new DarknessBatch(), new PerfCasesBatch(), new CompatBatch(), new ShowcaseBatch() };
 
     public override IEnumerable<string> RunAll => new[] { "lessannoyingraids-switches", "lessannoyingraids-darkness", "lessannoyingraids-compat", "lessannoyingraids-perf" };
 
