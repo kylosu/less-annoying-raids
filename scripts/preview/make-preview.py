@@ -31,7 +31,7 @@ ROWS = [t.replace("O", "o") for t in ["DROP POD RAIDS", "SIEGES", "MECH CLUSTERS
 
 im = Image.new("RGBA", (W, H), BG + (255,))
 d = ImageDraw.Draw(im)
-ROW_H, ROW_GAP, TOP, LEFT, RIGHT = 140, 14, 204, 50, 50
+ROW_H, ROW_GAP, TOP, LEFT, RIGHT = 145, 20, 204, 50, 50
 TW, TH = 210, 105  # toggle
 
 
@@ -62,11 +62,11 @@ title = "INCIDENT CONTROL".replace("O", "o")
 f = ImageFont.truetype(font, 130)
 while f.getlength(title) > W - 150:
     f = ImageFont.truetype(font, f.size - 2)
-d.rounded_rectangle((30 + 8, 28 + 10, W - 30 + 8, 172 + 10), radius=30, fill=INK)
-d.rounded_rectangle((30, 28, W - 30, 172), radius=30, fill=accent, outline=INK, width=7)
+d.rounded_rectangle((30 + 8, 40 + 6, W - 30 + 6, 182 + 6), radius=30, fill=INK)
+d.rounded_rectangle((30, 40, W - 30, 182), radius=30, fill=accent, outline=INK, width=7)
 stroke = max(6, f.size // 10)
-d.text((W // 2 + 6, 100 + 8), title, font=f, anchor="mm", fill=INK, stroke_width=stroke, stroke_fill=INK)
-d.text((W // 2, 100), title, font=f, anchor="mm", fill=CREAM, stroke_width=stroke, stroke_fill=INK)
+d.text((W // 2 + 6, 111 + 8), title, font=f, anchor="mm", fill=INK, stroke_width=stroke, stroke_fill=INK)
+d.text((W // 2, 111), title, font=f, anchor="mm", fill=CREAM, stroke_width=stroke, stroke_fill=INK)
 
 label_font = ImageFont.truetype(font, 66)
 for i, text in enumerate(ROWS):
