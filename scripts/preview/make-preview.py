@@ -31,8 +31,8 @@ ROWS = [t.replace("O", "o") for t in ["DROP POD RAIDS", "SIEGES", "MECH CLUSTERS
 
 im = Image.new("RGBA", (W, H), BG + (255,))
 d = ImageDraw.Draw(im)
-ROW_H, ROW_GAP, TOP, LEFT, RIGHT = 150, 18, 36, 50, 50
-TW, TH = 230, 115  # toggle
+ROW_H, ROW_GAP, TOP, LEFT, RIGHT = 140, 14, 204, 50, 50
+TW, TH = 210, 105  # toggle
 
 
 GREEN, GREEN_DARK = (96, 168, 108), (52, 104, 62)
@@ -51,13 +51,24 @@ def toggle(x, y, on=False):
     sd.ellipse((kx + 3 * SS, ky + 5 * SS, kx + k + 3 * SS, ky + k + 5 * SS), fill=dark + (255,))
     sd.ellipse((kx, ky, kx + k, ky + k), fill=CREAM + (255,), outline=INK + (255,), width=5 * SS)
     s = s.resize((TW, TH), Image.LANCZOS)
-    f = ImageFont.truetype(font, 46)
-    label, lx = ("oN", 66) if on else ("oFF", TW - 66)
+    f = ImageFont.truetype(font, 42)
+    label, lx = ("oN", 60) if on else ("oFF", TW - 60)
     ImageDraw.Draw(s).text((lx, TH // 2 + 2), label, font=f, anchor="mm", fill=CREAM, stroke_width=3, stroke_fill=dark)
     im.alpha_composite(s, (x, y))
 
 
-label_font = ImageFont.truetype(font, 78)
+# Title plate first: the largest, highest-contrast element, so it reads before the rows.
+title = "INCIDENT CONTROL".replace("O", "o")
+f = ImageFont.truetype(font, 130)
+while f.getlength(title) > W - 150:
+    f = ImageFont.truetype(font, f.size - 2)
+d.rounded_rectangle((30 + 8, 28 + 10, W - 30 + 8, 172 + 10), radius=30, fill=INK)
+d.rounded_rectangle((30, 28, W - 30, 172), radius=30, fill=accent, outline=INK, width=7)
+stroke = max(6, f.size // 10)
+d.text((W // 2 + 6, 100 + 8), title, font=f, anchor="mm", fill=INK, stroke_width=stroke, stroke_fill=INK)
+d.text((W // 2, 100), title, font=f, anchor="mm", fill=CREAM, stroke_width=stroke, stroke_fill=INK)
+
+label_font = ImageFont.truetype(font, 66)
 for i, text in enumerate(ROWS):
     y = TOP + i * (ROW_H + ROW_GAP)
     d.rounded_rectangle((LEFT - 20, y, W - RIGHT + 20, y + ROW_H), radius=24, fill=PANEL)
@@ -66,17 +77,6 @@ for i, text in enumerate(ROWS):
     d.text((LEFT + 8 + 4, cy + 4), text, font=label_font, anchor="lm", fill=INK, stroke_width=stroke, stroke_fill=INK)
     d.text((LEFT + 8, cy), text, font=label_font, anchor="lm", fill=CREAM, stroke_width=stroke, stroke_fill=INK)
     toggle(W - RIGHT - 8 - TW, cy - TH // 2, on=(i == 1))
-
-# Title lockup, kept only where it fits below the rows.
-title = "INCIDENT CONTROL".replace("O", "o")
-f = ImageFont.truetype(font, 112)
-while f.getlength(title) > W - 100:
-    f = ImageFont.truetype(font, f.size - 2)
-ty = TOP + 3 * (ROW_H + ROW_GAP) + 8
-stroke = max(4, f.size // 12)
-d.text((50 + stroke, ty + stroke + 2), title, font=f, fill=INK, stroke_width=stroke, stroke_fill=INK)
-d.text((50, ty), title, font=f, fill=accent, stroke_width=stroke, stroke_fill=INK)
-
 
 args.output.parent.mkdir(parents=True, exist_ok=True)
 im.convert("RGB").save(args.output, optimize=True)
