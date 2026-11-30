@@ -1,7 +1,7 @@
 # Darkness rule
 
 Type: build
-Status: open
+Status: closed
 Assignee: implementer (sonnet)
 Blocked by: 20-settings-and-raid-switches.md
 Recommended model: sonnet
