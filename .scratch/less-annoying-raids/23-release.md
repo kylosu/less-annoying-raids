@@ -1,7 +1,7 @@
 # First Workshop release
 
 Type: build
-Status: open
+Status: closed
 Assignee: orchestrator (sonnet subagents)
 Blocked by: 20-settings-and-raid-switches.md, 21-mech-cluster-switch.md, 22-darkness-rule.md
 Recommended model: sonnet

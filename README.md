@@ -27,7 +27,7 @@ Open Options, then Mod settings, then Less Annoying Raids, and tick the switches
 
 ## Installation
 
-Subscribe on the Steam Workshop, or copy the mod folder into `RimWorld/Mods`. Harmony must load before Less Annoying Raids.
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3848782107), or copy the mod folder into `RimWorld/Mods`. Harmony must load before Less Annoying Raids.
 
 ## Building from source
 
