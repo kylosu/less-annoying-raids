@@ -8,12 +8,8 @@ The player's controls over which storyteller events happen and how raids arrive.
 One kind of event the game can fire, such as a raid, an infestation or a trader arriving.
 _Avoid_: Event (in settings and code), story event
 
-**Incident category**:
-The group an incident is chosen from, such as big threats or misc. Incidents compete for a pick only within their category.
-_Avoid_: Event type
-
 **Switched off**:
-An incident the player has blocked. It doesn't fire from the storyteller or any other random source, only from quests, player-started incidents and dev mode. The rain short circuit and trait diseases follow their incident's switch, though neither is an incident.
+An incident, arrival mode or raid strategy the player has blocked. A switched-off incident doesn't fire from the storyteller or any other random source, only from quests and dev mode. In the first release only mech clusters, drop pod arrival modes, sieges, sappers and breach raids can be switched off.
 _Avoid_: Disabled, removed
 
 **Quest event**:
@@ -21,11 +17,7 @@ An incident fired as part of a quest the player has accepted, including raids fr
 _Avoid_: Scripted event
 
 **Random source**:
-Anything other than a quest, the player or dev mode that fires an incident: the storyteller, a building like the deep drill, or another incident. Raids from mods with their own raid system, such as Rim War and Winston Waves, aren't treated as random sources.
-
-**Player-started incident**:
-An incident the player starts on purpose, through an ability, a ritual outcome, an aid request or a trade request. Switches never block it, so the player doesn't lose what they paid or worked for.
-_Avoid_: Manual incident
+Anything other than a quest or dev mode that fires an incident: the storyteller, a building like the deep drill, or another incident. Raids from mods with their own raid system, such as Rim War and Winston Waves, aren't treated as random sources.
 
 ## Raids
 

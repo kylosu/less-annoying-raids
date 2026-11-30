@@ -18,9 +18,9 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>Turn off or tune the events you don't want, from one settings screen. Switch off any incident or change how often it happens. Block drop pod raids that land inside your base, mortar sieges or mechanoid raids, and keep the rest of the storyteller as it is. Infestations can be switched off, or limited to dark places so a well-lit base stays safe.
+  <description>Block the raids and events you don't want and leave the rest of the storyteller alone. Switch off drop pod raids, or just the pods that land inside your base. Mortar sieges, sappers, breach raids and mech clusters each have their own switch. Turn on the darkness rule and insect hives only appear and spread in dark places, so a well-lit base stays safe.
 
-Works with modded and DLC incidents. You can add it to an existing save or remove it from one.
+Quests still run the events they include. You can add it to an existing save or remove it from one.
 
 Requires Harmony.</description>
 </ModMetaData>

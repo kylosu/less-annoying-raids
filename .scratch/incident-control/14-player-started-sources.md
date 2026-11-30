@@ -1,7 +1,7 @@
 # Player-started incidents and site raids
 
 Type: wayfinder:grilling
-Status: closed
+Status: closed (superseded by 16-rescope-to-seven-switches.md, 2026-11-30)
 Assignee:
 Blocked by: none
 

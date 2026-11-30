@@ -1,7 +1,7 @@
 # Settings screen layout
 
 Type: wayfinder:prototype
-Status: closed
+Status: closed (superseded by 16-rescope-to-seven-switches.md, 2026-11-30)
 Assignee:
 Blocked by: none (category frequency ruled out of scope)
 
