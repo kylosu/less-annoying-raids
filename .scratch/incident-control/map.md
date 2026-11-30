@@ -30,17 +30,19 @@ Everything is an on/off switch; nothing in the first release changes odds or fre
 - [Raid fallback when every option is off](02-raid-fallback.md): nothing is locked on. When nothing fits, that raid ignores the arrival switches first, then the strategy switches, then both, and vanilla chooses. Silent in play, with a dev-mode log line.
 - [How the darkness rule behaves](11-darkness-rule.md): off by default. When it's on, hives can only appear where the game counts it as dark (glow 0.3 or less), and that includes hives spreading. The deep drill isn't covered by the rule but gets its own switch on the Infestations tab.
 - [Settings screen layout](12-settings-screen.md): switches only, in three tabs. Incidents is a grouped list (by category, or by source on a toggle) with search and a *Changed only* filter. *Reset all* asks for confirmation. The Raids tab has arrival-mode and strategy checklists, and shows the fallback note once something is off. Infestations has the darkness rule, the deep drill switch and incident shortcuts.
+- [Player-started incidents and site raids](14-player-started-sources.md): switches don't block what the player starts on purpose (abilities, rituals, aid and trade requests), and quest-site raids count as quest events. The rain short circuit and trait diseases follow their incident's switch. Rim War and Winston Waves raids go through.
+- [How compatibility warnings appear](15-compatibility-warnings.md): one row of notes above the tabs for Rim War, Winston Waves and Incident Tweaker, shown only when the mod is loaded, with the raid notes repeated on the Raids tab and a startup log line for each. VEE gets one in-game check before release; Rim War isn't tested.
 
 ## Not yet specified
 
 - **Testing seams.** Which harness batches prove each feature. These can be agreed once the patch points are known.
 - **Ticket slicing and order.** How the first release splits into build tickets, and which slices are worth publishing early. This waits for the spec.
-- **Compatibility handling.** The research is in. What's left is how warnings appear in the settings screen, and whether a load-order or in-game test is needed for Rim War and Vanilla Events Expanded.
 
 ## Out of scope
 
 - [Category frequency](10-category-frequency.md): too complex for the first release, so nothing changes how often events happen (user, 2026-11-28).
 - Multipliers, for incidents and for factions ([How faction raids are controlled](03-faction-raids.md)): they only change the mix within a category or among raiding factions, never the pace, and do nothing for incidents on their own timer. Too little for the first release, which is switches only (user, 2026-11-28).
+- [Importing Incident Tweaker settings](13-tweaker-import.md): only incidents set to 0 would carry over, for players upgrading from an older game version, and we've never seen the file format. If players ask, a later effort adds an on-demand import button (user, 2026-11-29).
 - Caravan incidents: they use a separate timing system. Left for a later effort (destination, 2026-11-27).
 - Presets: left for a later effort (destination).
 - Quest weights: a separate system. Left for a later effort (destination).

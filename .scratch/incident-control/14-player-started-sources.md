@@ -1,7 +1,7 @@
 # Player-started incidents and site raids
 
 Type: wayfinder:grilling
-Status: open
+Status: closed
 Assignee:
 Blocked by: none
 
@@ -16,3 +16,14 @@ There are two related questions:
 Facts are in [Which incidents fire from outside the storyteller](08-other-triggers.md).
 
 Added from [Which mods patch the same methods](09-overlapping-mods.md): Rim War's warband raids, and Winston Waves's waves, fire `RaidEnemy` with the faction and arrival mode already set. If raids are switched off, should those be blocked too?
+
+## Resolution
+
+Decided by the user, 2026-11-29.
+
+- **Player-started incidents fire.** A switch doesn't block an incident the player starts on purpose, so the player never loses what they paid or worked for. This covers pawn abilities (raid, infestation, allied aid), Ideology ritual outcomes, Anomaly psychic rituals, Royalty aid requests and trade requests. They aren't random sources, so this follows [What switching an incident off blocks](01-what-off-blocks.md). Each caller gets an allow scope on the `TryExecute` patch.
+- **Quest-site raids are quest events.** `SitePartWorker_RaidSource`, `QuestPart_SurpriseReinforcement` and `MechhiveUtility.FireRaid` exist only because the player accepted a quest, so switches never block them, even though their parms carry no quest. Each gets an allow scope on its caller.
+- **The rain short circuit and trait diseases follow their incident's switch.** Switching `ShortCircuit` off also stops rain short circuits (a prefix on `ShortCircuitUtility.TryShortCircuitInRain`). Switching a disease off also stops trait-driven cases of it (a patch on `IncidentWorker_Disease.ApplyToPawns` or its trait call site). Players judge by the letter or disease they see.
+- **Rim War and Winston Waves raids go through.** Their `RaidEnemy` raids belong to the other mod's own system, which has its own controls. Blocking them would leave Winston Waves with no raids at all. The settings note for each mod says raid switches don't govern its raids. Detect Winston Waves by its storyteller def and give Rim War's raid worker an allow scope. Arrival and strategy switches still apply wherever those mods use the shared methods.
+
+Rejected: blocking player-started incidents (it silently loses ritual rewards and aid), treating site raids as random, leaving trait diseases unswitched, and blocking the mods' raids.

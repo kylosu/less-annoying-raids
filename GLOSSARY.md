@@ -13,15 +13,19 @@ The group an incident is chosen from, such as big threats or misc. Incidents com
 _Avoid_: Event type
 
 **Switched off**:
-An incident the player has blocked. It doesn't fire from the storyteller or any other random source, only from quests and dev mode.
+An incident the player has blocked. It doesn't fire from the storyteller or any other random source, only from quests, player-started incidents and dev mode. The rain short circuit and trait diseases follow their incident's switch, though neither is an incident.
 _Avoid_: Disabled, removed
 
 **Quest event**:
-An incident fired as part of a quest the player has accepted. Switches never block it.
+An incident fired as part of a quest the player has accepted, including raids from a quest's site and its surprise reinforcements, which don't carry the quest in their parms. Switches never block it.
 _Avoid_: Scripted event
 
 **Random source**:
-Anything other than a quest or dev mode that fires an incident: the storyteller, a building like the deep drill, or another incident.
+Anything other than a quest, the player or dev mode that fires an incident: the storyteller, a building like the deep drill, or another incident. Raids from mods with their own raid system, such as Rim War and Winston Waves, aren't treated as random sources.
+
+**Player-started incident**:
+An incident the player starts on purpose, through an ability, a ritual outcome, an aid request or a trade request. Switches never block it, so the player doesn't lose what they paid or worked for.
+_Avoid_: Manual incident
 
 ## Raids
 
