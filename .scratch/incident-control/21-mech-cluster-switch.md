@@ -2,7 +2,7 @@
 
 Type: build
 Status: open
-Assignee:
+Assignee: implementer (sonnet)
 Blocked by: 20-settings-and-raid-switches.md
 Recommended model: sonnet
 

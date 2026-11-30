@@ -1,7 +1,7 @@
 # Settings page and raid switches
 
 Type: build
-Status: open
+Status: closed
 Assignee: implementer (opus)
 Blocked by: none
 Recommended model: opus
