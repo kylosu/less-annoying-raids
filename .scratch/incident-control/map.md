@@ -29,10 +29,16 @@ An implementation-ready spec, at `.scratch/incident-control/spec.md`, and a tick
 - [Which mods patch the same methods](09-overlapping-mods.md): patch at `Priority.Last`, keep the strategy patches free of side effects, null-guard the def, check the result for an empty pool.
 - [How compatibility warnings appear](15-compatibility-warnings.md): of these, only the Rim War and Winston Waves notes and their startup log lines survive the rescope, shown above the settings. VEE gets one in-game check before release; Rim War isn't tested.
 
+## Reached
+
+The destination was reached on 2026-11-30. [spec.md](spec.md) holds the spec, including its testing table. The build tickets, in order:
+1. [Settings page and raid switches](20-settings-and-raid-switches.md)
+2. [Mech cluster switch](21-mech-cluster-switch.md) and [Darkness rule](22-darkness-rule.md), independent of each other
+3. [First Workshop release](23-release.md)
+
 ## Not yet specified
 
-- **Testing seams.** Which in-game checks prove each switch. Small now: one check per switch, plus the fallback and the VEE check.
-- **Ticket slicing and order.** Likely two or three build tickets (raid switches with the fallback, mech clusters, darkness rule), with the settings page alongside the first. This waits for the spec.
+Nothing. Testing and ticket slicing are settled in the spec and the build tickets.
 
 ## Out of scope
 
